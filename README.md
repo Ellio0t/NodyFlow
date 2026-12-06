@@ -1,4 +1,4 @@
-# NodyFlow — Mobile Operations & Incident Guardian for n8n
+# NodyFlow — Mobile Operations & Incident Guardian
 
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20Web-0F172A.svg)](https://nodyflow.com)
 [![Security: Zero-Knowledge](https://img.shields.io/badge/Security-Zero--Knowledge-059669.svg)](https://nodyflow.com/security)
