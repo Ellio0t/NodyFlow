@@ -1,0 +1,85 @@
+{
+  "name": "NodyFlow - Guardian Notifier Bridge",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c1f8a845-6677-449e-b873-10e8d5e842a1",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.nodyflow.com/webhook",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-NodyFlow-Token",
+              "value": "REPLACE_WITH_YOUR_APP_TOKEN"
+            },
+            {
+              "name": "X-FlowRetry-Token",
+              "value": "REPLACE_WITH_YOUR_APP_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ title: \"Incident Detected\", message: \"Failure detected in '\" + ($json.workflow?.name || \"Unknown Flow\") + \"'\", type: \"failure\", data: { workflowId: $json.workflow?.id || \"\", workflowName: $json.workflow?.name || \"\", executionId: $json.execution?.id || \"\", failedNode: $json.execution?.lastNodeExecuted || \"\", errorMessage: $json.execution?.error?.message || \"Execution failed\" } }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "938d2f10-77a8-4444-9351-872ab67e9124",
+      "name": "Send Alert to NodyFlow",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## NodyFlow — Instant Mobile Error Alerts\n\nReceive real-time mobile push notifications (`<1s` via FCM/APNs) whenever any workflow in your n8n instance fails, with node-level error context and one-tap retry.\n\n### Who is this for?\nSelf-hosted or Cloud n8n builders, DevOps engineers, and automation agencies who want instant incident alerts without polling or battery drain.\n\n### How it works\n1. **Error Trigger** captures failed execution metadata (workflow name, execution ID, failing node, and error message).\n2. **Send Alert to NodyFlow** dispatches a single HTTPS POST to `https://api.nodyflow.com/webhook`.\n\n### Setup Instructions\n1. Open **NodyFlow** ([nodyflow.com](https://nodyflow.com)) and copy your personal token under **Account -> Webhook Setup**.\n2. Open the **Send Alert to NodyFlow** HTTP Request node and replace `REPLACE_WITH_YOUR_APP_TOKEN` in the `X-NodyFlow-Token` header with your token.\n3. Toggle this workflow to **Active** (top-right).\n4. In any production workflow you want to monitor, open **Settings -> Error Workflow** and select this workflow.\n\n### Resources\n- Companion Docs & Source: [github.com/Ellio0t/NodyFlow](https://github.com/Ellio0t/NodyFlow)\n- Support: `support@nodyflow.com`",
+        "height": 420,
+        "width": 520,
+        "color": 5
+      },
+      "id": "748831ef-62a2-47ef-b639-6f17849c719e",
+      "name": "Setup Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -160
+      ]
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send Alert to NodyFlow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
